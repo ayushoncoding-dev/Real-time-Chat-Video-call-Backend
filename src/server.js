@@ -14,7 +14,10 @@ const app = express()
 const PORT = process.env.PORT||4000
 
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: [
+    "http://localhost:5173", // local dev
+    "https://real-time-chat-video-call.netlify.app" // production frontend
+  ],
   methods: ["GET","POST","PATCH","DELETE","OPTIONS","PUT"],
   credentials: true,
 }));

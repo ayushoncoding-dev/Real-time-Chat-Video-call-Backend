@@ -85,8 +85,8 @@ export async function signup(req,res) {
 //set cookie
   res.cookie("jwt", token, {
   httpOnly: true,
-  secure: false,   // must be false on localhost
-  sameSite: "lax", // or "strict"
+  secure: true,   // must be false on localhost
+  sameSite: "none", // or "strict"
   maxAge: 7 * 24 * 60 * 60 * 1000
 });
 
@@ -135,8 +135,8 @@ export async function login(req,res) {
 //set cookie
      res.cookie("jwt", token, {
   httpOnly: true,
-  secure: false,   // must be false on localhost
-  sameSite: "lax", // or "strict"
+  secure: true,   // must be false on localhost
+  sameSite: "none", // or "strict"
   maxAge: 7 * 24 * 60 * 60 * 1000
 });
 
